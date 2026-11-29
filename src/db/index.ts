@@ -11,7 +11,6 @@ pool.on("error", (error) => {
 
 export const initDB = async () => {
   try {
-    // Verify the actual database connection
     const connection = await pool.query(`
       SELECT current_database() AS database,
              current_schema() AS schema,

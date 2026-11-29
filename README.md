@@ -90,7 +90,7 @@ JWT_EXPIRES_IN=7d
 # Development mode
 npm run dev
 
-# Production build
+# Production build       
 npm run build
 npm start
 ```

@@ -15,7 +15,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use((req: Request, res: Response, next) => {
   const start = Date.now();
   const { method, originalUrl } = req;
-  console.log(`\n➡️  [REQUEST] ${method} ${originalUrl}`);
+  console.log(`\n  [REQUEST] ${method} ${originalUrl}`);
   if (req.body && Object.keys(req.body).length > 0) {
     const logBody = { ...req.body };
     if (logBody.password) logBody.password = "***";
@@ -24,7 +24,7 @@ app.use((req: Request, res: Response, next) => {
 
   res.on("finish", () => {
     const duration = Date.now() - start;
-    console.log(`⬅️  [RESPONSE] ${method} ${originalUrl} | Status: ${res.statusCode} | Time: ${duration}ms\n`);
+    console.log(`[RESPONSE] ${method} ${originalUrl} | Status: ${res.statusCode} | Time: ${duration}ms\n`);
   });
 
   next();
