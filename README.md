@@ -10,9 +10,8 @@ A Backend Server built with **Node.js**, **Express**, **TypeScript**, and **Post
 - **Base API**: `https://event-eight-phi.vercel.app/api/v1`
 
 ### 🎥 Technical Interview Video
-1. **JWT Authentication Flow**: [Watch Video](https://drive.google.com/file/d/1lrAR66MGXI1BaBXhfzG8UypxnCIa8p4f/view?usp=sharing)
-2. **Role-Based Authorization**: [Watch Video](https://drive.google.com/file/d/1JYOYE5s3U07DfLOnF9S30T0IX8BRogjP/view?usp=sharing)
-
+1. **JWT Authentication Flow**: [Watch Video]
+2. **Role-Based Authorization**: [Watch Video]
 ---
 
 ## Tech Stack
