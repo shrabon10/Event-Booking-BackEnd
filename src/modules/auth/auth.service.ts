@@ -40,17 +40,16 @@ const login = async (payload: ILoginUserInput): Promise<ILoginResponse> => {
     throw new AppError(401, "Invalid email or password");
   }
 
-  const token = jwt.sign(
-    {
-      id: user.id,
-      email: user.email,
-      role: user.role,
-    },
-    config.jwt_secret,
-    {
-      expiresIn: config.jwt_expires_in as any,
-    }
-  );
+const token = jwt.sign(
+  {
+    id: user.id,
+    role: user.role,
+  },
+  config.jwt_secret,
+  {
+    expiresIn: config.jwt_expires_in as any,
+  }
+);
 
   return {
     token,
