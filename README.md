@@ -6,7 +6,7 @@ A Backend Server built with **Node.js**, **Express**, **TypeScript**, and **Post
 
 ## Live URL & Technical Interview Videos
 
-- **Live Deployed URL**: [https://event-eight-phi.vercel.app](https://event-eight-phi.vercel.app)
+- **Live Deployed URL**:
 - **Base API**: `https://event-eight-phi.vercel.app/api/v1`
 
 ### 🎥 Technical Interview Video

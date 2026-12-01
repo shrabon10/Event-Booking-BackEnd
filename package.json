@@ -2,12 +2,12 @@
   "name": "assignment-2-practice",
   "version": "1.0.0",
   "description": "Event & Ticket Booking Platform",
-  "main": "dist/server.js",
-  "scripts": {
-    "build": "tsup",
-    "start": "node dist/server.js",
-    "dev": "tsx watch src/server.ts"
-  },
+  "main": "dist/server.mjs",
+"scripts": {
+  "build": "tsup",
+  "start": "node dist/server.mjs",
+  "dev": "tsx watch src/server.ts"
+},
   "keywords": [],
   "author": "",
   "license": "ISC",
