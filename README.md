@@ -11,9 +11,9 @@ A backend server built with **Node.js**, **Express.js**, **TypeScript**, and **P
 
 ### Technical Interview Videos
 
-1. **JWT Authentication Flow:** [Watch Video]()
-2. **Role-Based Authorization:** [Watch Video]()
+### Technical Interview Video
 
+**JWT Authentication Flow & Role-Based Authorization:** [Watch Video](https://drive.google.com/file/d/1Oo-9RVcDs0DsAB_jFgM9HJcxQM2imHpa/view)
 ---
 
 ## Tech Stack
