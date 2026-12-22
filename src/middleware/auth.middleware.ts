@@ -1,5 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
+import type { JwtPayload } from "jsonwebtoken";
 import config from "../config";
 import { AppError } from "../utils/AppError";
 
@@ -20,14 +21,14 @@ export const auth = (...requiredRoles: Array<"attendee" | "organizer">) => {
         throw new AppError(401, "Missing Token");
       }
 
-      let decoded: any;
+      let decoded: string | JwtPayload;
       try {
         decoded = jwt.verify(token, config.jwt_secret);
       } catch (err) {
         throw new AppError(401, "Invalid Token");
       }
 
-      if (!decoded || !decoded.id || !decoded.role) {
+      if (typeof decoded === "string" || !decoded.id || !decoded.role) {
         throw new AppError(401, "Unauthorized access");
       }
 

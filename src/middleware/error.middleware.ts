@@ -15,7 +15,7 @@ const globalErrorHandler: ErrorRequestHandler = (err, req, res, next) => {
     message = "Unauthorized access";
   } else if (err.code === "23505") {
     statusCode = 409;
-    message = "Duplicate entry";
+    message = "Email already registered";
   } else if (err.code === "23503") {
     statusCode = 400;
     message = "Foreign key constraint violation";

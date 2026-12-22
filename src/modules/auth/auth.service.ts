@@ -11,7 +11,8 @@ import type {
 import { AppError } from "../../utils/AppError";
 
 const signup = async (payload: ICreateUserInput): Promise<IUserResponse> => {
-  const existingUser = await authRepository.findByEmail(payload.email);
+  const email = payload.email.trim().toLowerCase();
+  const existingUser = await authRepository.findByEmail(email);
   if (existingUser) {
     throw new AppError(409, "Email already registered");
   }
@@ -21,7 +22,7 @@ const signup = async (payload: ICreateUserInput): Promise<IUserResponse> => {
 
   const user = await authRepository.createUser({
     name: payload.name,
-    email: payload.email,
+    email,
     password: hashedPassword,
     role,
   });
@@ -30,7 +31,7 @@ const signup = async (payload: ICreateUserInput): Promise<IUserResponse> => {
 };
 
 const login = async (payload: ILoginUserInput): Promise<ILoginResponse> => {
-  const user = await authRepository.findByEmail(payload.email);
+  const user = await authRepository.findByEmail(payload.email.trim().toLowerCase());
   if (!user || !user.password) {
     throw new AppError(401, "Invalid email or password");
   }

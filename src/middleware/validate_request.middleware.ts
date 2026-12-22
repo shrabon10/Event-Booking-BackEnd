@@ -31,7 +31,7 @@ export const validateRequest = (schemas: RequestValidationSchema) => {
           statusCode: 400,
           success: false,
           message: "Validation Error",
-          error: formattedErrors,
+          errors: formattedErrors,
         });
         return;
       }
@@ -40,7 +40,7 @@ export const validateRequest = (schemas: RequestValidationSchema) => {
         statusCode: 400,
         success: false,
         message: error?.message || "Validation Error",
-        error: error,
+        errors: [{ field: "", message: error?.message || "Invalid request" }],
       });
     }
   };

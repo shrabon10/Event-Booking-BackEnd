@@ -5,24 +5,27 @@ type TResponse<T> = {
   success: boolean;
   message?: string;
   data?: T;
-  error?: any;
+  errors?: Array<{ field: string; message: string }>;
 };
 
 const sendResponse = <T>(res: Response, data: TResponse<T>) => {
-  const statusCode =
-    data.statusCode !== 500
-      ? data.statusCode
-      : data.error?.statusCode || 500;
-
-  const message =
-    data.message || (data.error instanceof Error ? data.error.message : data.error?.message);
-
-  res.status(statusCode).json({
+  const payload: {
+    success: boolean;
+    message: string;
+    data?: T;
+    errors?: Array<{ field: string; message: string }>;
+  } = {
     success: data.success,
-    message,
-    data: data.data,
-    error: data.error,
-  });
+    message: data.message || "Request processed",
+  };
+
+  if (data.success) {
+    payload.data = data.data;
+  } else if (data.errors && data.errors.length > 0) {
+    payload.errors = data.errors;
+  }
+
+  res.status(data.statusCode).json(payload);
 };
 
 export default sendResponse;
