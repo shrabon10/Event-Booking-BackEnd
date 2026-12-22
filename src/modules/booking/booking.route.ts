@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { auth } from "../../middleware/auth.middleware";
 import { validateRequest } from "../../middleware/validate_request.middleware";
-import { createBookingValidationSchema } from "./booking.validation";
+import { bookingIdParamsValidationSchema, createBookingValidationSchema } from "./booking.validation";
 import { bookingController } from "./booking.controller";
 
 
@@ -23,6 +23,7 @@ bookingRouter.get(
 bookingRouter.patch(
   "/:id/cancel",
   auth("attendee", "organizer"),
+  validateRequest({ params: bookingIdParamsValidationSchema }),
   bookingController.cancelBooking
 );
 

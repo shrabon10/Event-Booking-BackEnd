@@ -10,3 +10,7 @@ export const createBookingValidationSchema = z.object({
     .int({ message: "Tickets booked must be an integer" })
     .positive({ message: "Tickets booked must be greater than 0" }),
 });
+
+export const bookingIdParamsValidationSchema = z.object({
+  id: z.string().regex(/^\d+$/, { message: "Invalid booking ID" }).transform(Number),
+});

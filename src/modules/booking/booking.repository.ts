@@ -97,7 +97,19 @@ const createBookingTransaction = async (
   try {
     await client.query("BEGIN");
 
-    // Atomically check and deduct available seats
+    const eventResult = await client.query(
+      "SELECT * FROM events WHERE id = $1 FOR UPDATE",
+      [eventId]
+    );
+    if (eventResult.rowCount === 0) {
+      throw new AppError(404, "Event not found");
+    }
+
+    const event = eventResult.rows[0];
+    if (Number(event.available_seats) < ticketsBooked) {
+      throw new AppError(400, "Insufficient available seats for this event");
+    }
+
     const seatResult = await client.query(
       `UPDATE events
        SET available_seats = available_seats - $1,
@@ -154,7 +166,11 @@ const cancelBookingTransaction = async (
   try {
     await client.query("BEGIN");
 
-    // Cancel only a confirmed booking
+    await client.query(
+      "SELECT id FROM bookings WHERE id = $1 FOR UPDATE",
+      [bookingId]
+    );
+
     const bookingResult = await client.query(
       `UPDATE bookings
        SET status = 'cancelled',
