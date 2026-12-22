@@ -45,6 +45,8 @@ The server initializes its PostgreSQL tables automatically. You may also run `sc
 ```bash
 npm run dev
 npm test
+npm run typecheck
+npm run check
 npm run build
 npm start
 ```
