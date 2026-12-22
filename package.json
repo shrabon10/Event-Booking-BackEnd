@@ -4,11 +4,16 @@
   "version": "1.0.0",
   "description": "Event & Ticket Booking Platform",
   "main": "dist/server.mjs",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsup",
     "start": "node dist/server.mjs",
     "dev": "tsx watch src/server.ts",
-    "test": "tsx --test src/**/*.test.ts"
+    "test": "tsx --test src/**/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [],
   "author": "",
