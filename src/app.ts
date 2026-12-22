@@ -31,12 +31,23 @@ app.use((req: Request, res: Response, next) => {
 });
 
 app.get("/", (req: Request, res: Response) => {
-  res.status(200).send("Event Booking Server is running");
+  res.status(200).json({
+    success: true,
+    message: "EventHive API is running",
+    data: { service: "eventhive-api" },
+  });
 });
 
 app.use("/api/v1/auth", authRouter);
 app.use("/api/v1/events", eventRouter);
 app.use("/api/v1/bookings", bookingRouter);
+
+app.use((req: Request, res: Response) => {
+  res.status(404).json({
+    success: false,
+    message: "Route not found",
+  });
+});
 
 app.use(globalErrorHandler);
 
