@@ -1,138 +1,161 @@
-# Event & Ticket Booking Platform - Backend
+# EventHive - Event & Ticket Booking API
 
-A backend server built with **Node.js**, **Express.js**, **TypeScript**, and **PostgreSQL** for managing events, ticket bookings, authentication, and real-time seat availability.
+A modular Node.js, Express 5, TypeScript, and PostgreSQL backend for event management and ticket reservations.
 
+## Live API
 
-## Live URL & Technical Interview Videos
+- API: https://event-eight-phi.vercel.app
+- Base URL: https://event-eight-phi.vercel.app/api/v1
 
-- **Live Deployed URL:** [https://event-eight-phi.vercel.app](https://event-booking-brown-iota.vercel.app)
-- **Base API:** `https://event-eight-phi.vercel.app/api/v1`
+## Technical Interview Video
 
-### Technical Interview Videos
+- JWT authentication flow and role-based authorization: https://drive.google.com/file/d/1Oo-9RVcDs0DsAB_jFgM9HJcxQM2imHpa/view
 
-### Technical Interview Video
+## Technology
 
-**JWT Authentication Flow & Role-Based Authorization:** [Watch Video](https://drive.google.com/file/d/1Oo-9RVcDs0DsAB_jFgM9HJcxQM2imHpa/view)
+- Node.js 22/24
+- Express 5
+- TypeScript strict mode
+- PostgreSQL with the native `pg` Pool
+- Zod validation
+- bcrypt password hashing
+- JSON Web Tokens
 
-## Tech Stack
-
-- **Runtime & Language:** Node.js, TypeScript
-- **Framework:** Express.js
-- **Database:** NeonDB (PostgreSQL)
-- **Validation & Security:** Zod, JWT (`jsonwebtoken`), Bcrypt
-- **Build Tools:** `tsup`, `tsx`
-
----
-
-## Implementation Flow
-
-The application follows a modular, layered architecture:
-
----
-
-## API Endpoints
-
-### 1. Authentication (`/api/v1/auth`)
-
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| `POST` | `/api/v1/auth/signup` | Public | Register a new attendee or organizer |
-| `POST` | `/api/v1/auth/login` | Public | Login and receive JWT token |
-
-### 2. Events (`/api/v1/events`)
-
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| `POST` | `/api/v1/events` | Organizer | Create a new event |
-| `GET` | `/api/v1/events` | Public | Get all events (supports `?search=keyword`) |
-| `GET` | `/api/v1/events/:id` | Public | Get single event details |
-| `PATCH` | `/api/v1/events/:id` | Organizer (Owner) | Update event details |
-| `DELETE` | `/api/v1/events/:id` | Organizer (Owner) | Delete an event (subject to booking restrictions) |
-
-### 3. Bookings (`/api/v1/bookings`)
-
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| `POST` | `/api/v1/bookings` | Authenticated | Book ticket(s) for an event |
-| `GET` | `/api/v1/bookings` | Authenticated | Get all bookings of the logged-in user |
-| `GET` | `/api/v1/bookings/:id` | Authenticated (Owner) | Get a single booking |
-| `PATCH` | `/api/v1/bookings/:id/cancel` | Authenticated (Owner) | Cancel booking and release seats |
-
----
-
-## Local Setup Guide
-
-### 1. Clone the Repository & Install Dependencies
+## Setup
 
 ```bash
-git clone <repository_url>
-cd Event-Booking
 npm install
-```
-
-### 2. Environment Configuration
-
-Create a `.env` file in the root directory:
-
-```env
-PORT=5001
-DATABASE_URL=postgresql://<user>:<password>@<host>:<port>/<database>?sslmode=require
-JWT_SECRET=your_jwt_secret
-JWT_EXPIRES_IN=7d
-```
-
-Database tables are initialized through `initDB()` when the server starts, or you can execute `schema.sql` manually.
-
-### 3. Run the Project
-
-**Development mode:**
-
-```bash
+cp .env.example .env
 npm run dev
 ```
 
-**Production build:**
+Required environment variables:
+
+```env
+PORT=5001
+DATABASE_URL=postgresql://user:password@host:5432/eventhive?sslmode=require
+JWT_SECRET=replace-with-a-long-random-secret
+JWT_EXPIRES_IN=7d
+```
+
+The server initializes its PostgreSQL tables automatically. You may also run `schema.sql` manually.
+
+## Commands
 
 ```bash
+npm run dev
+npm test
 npm run build
 npm start
 ```
 
-The server runs at:
+The production server listens locally on `PORT` or the configured default, port `5001`.
 
-`http://localhost:5001`
+## Authentication
 
----
+Protected endpoints accept either of these header formats:
 
-## Database
+```text
+Authorization: Bearer <JWT_TOKEN>
+Authorization: <JWT_TOKEN>
+```
 
-The project uses NeonDB (PostgreSQL) with three main tables:
+JWT payload:
 
-- **users:** Stores user information, credentials, and roles.
-- **events:** Stores event details, organizer information, and seat availability.
-- **bookings:** Stores ticket reservations, attendee information, and booking status.
+```json
+{"id":1,"role":"organizer"}
+```
 
----
+## API Endpoints
 
-## Testing
+### Authentication
 
-Use Postman to test the API endpoints.
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/api/v1/auth/signup` | Public | Register an attendee or organizer |
+| POST | `/api/v1/auth/login` | Public | Log in and receive a JWT |
 
-1. Register an attendee or organizer.
-2. Login and copy the JWT token.
-3. Add the token under **Authorization → Bearer Token**.
-4. Create an event using an organizer account.
-5. Book tickets using an attendee account.
-6. View and cancel bookings.
-7. Test role-based access and booking ownership.
+Signup body:
 
----
+```json
+{"name":"Sarah Connor","email":"sarah@eventhive.com","password":"securePassword123","role":"organizer"}
+```
+
+Login body:
+
+```json
+{"email":"sarah@eventhive.com","password":"securePassword123"}
+```
+
+### Events
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/api/v1/events` | Organizer | Create an event |
+| GET | `/api/v1/events` | Public | List events; optional `?search=TypeScript` |
+| GET | `/api/v1/events/:id` | Public | Get event and organizer details |
+| PATCH | `/api/v1/events/:id` | Organizer owner | Update event fields |
+| DELETE | `/api/v1/events/:id` | Organizer owner | Delete an event without confirmed bookings |
+
+Create-event body:
+
+```json
+{
+  "title":"TypeScript Advanced Architecture",
+  "description":"Deep dive into enterprise TS patterns.",
+  "category":"tech",
+  "date":"2026-12-10T10:00:00.000Z",
+  "location":"Dhaka Tech Hub",
+  "total_seats":50,
+  "price":1500
+}
+```
+
+### Bookings
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| POST | `/api/v1/bookings` | Authenticated | Reserve tickets |
+| GET | `/api/v1/bookings` | Authenticated | Get the caller's booking history |
+| PATCH | `/api/v1/bookings/:id/cancel` | Booking owner | Cancel a confirmed booking |
+
+Booking body:
+
+```json
+{"event_id":1,"tickets_booked":2}
+```
+
+## Response Format
+
+Success:
+
+```json
+{"success":true,"message":"Operation description","data":{}}
+```
+
+Validation errors:
+
+```json
+{
+  "success":false,
+  "message":"Validation Error",
+  "errors":[{"field":"tickets_booked","message":"Must be at least 1"}]
+}
+```
+
+Business failures return the appropriate `400`, `401`, `403`, `404`, `409`, or `500` status with a clear message.
+
+## Database Rules
+
+- IDs use PostgreSQL `SERIAL` primary keys.
+- Email addresses are unique.
+- `total_seats` and `available_seats` enforce seat constraints.
+- `tickets_booked` must be positive.
+- Confirmed bookings prevent event deletion.
+- Booking transactions lock event rows and prevent overselling.
+- Cancellation restores seats and cannot run twice.
+- Raw SQL uses parameterized `pg` queries.
 
 ## Deployment
 
-The backend is deployed on **Vercel** and uses **NeonDB** for PostgreSQL database hosting.
-
-- **Live URL:** https://event-eight-phi.vercel.app
-- **API Base URL:** https://event-eight-phi.vercel.app/api/v1
-
-Configure the required environment variables in Vercel before deployment.
+Deploy this Express application to Vercel or another Node-compatible host. Configure `DATABASE_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, and `PORT` as environment variables and use NeonDB, Supabase, or Aiven for PostgreSQL.
