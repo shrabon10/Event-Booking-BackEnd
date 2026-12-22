@@ -10,6 +10,7 @@ export default defineConfig({
   bundle: true,
   splitting: false,
   sourcemap: true,
+  outExtension: () => ({ js: ".mjs" }),
   // Add this banner to shim require() for CJS dependencies
   banner: {
     js: `
