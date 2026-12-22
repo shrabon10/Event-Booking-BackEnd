@@ -59,6 +59,13 @@ export const initDB = async () => {
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
         updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
+
+      CREATE INDEX IF NOT EXISTS idx_events_created_at ON events(created_at DESC);
+      CREATE INDEX IF NOT EXISTS idx_events_search ON events USING gin (
+        to_tsvector('english', coalesce(title, '') || ' ' || coalesce(description, ''))
+      );
+      CREATE INDEX IF NOT EXISTS idx_bookings_attendee ON bookings(attendee_id);
+      CREATE INDEX IF NOT EXISTS idx_bookings_event_status ON bookings(event_id, status);
     `);
 
     console.log("Database tables initialized successfully!");

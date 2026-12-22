@@ -7,3 +7,8 @@ dist
 
 .vercel
 .env*
+node_modules/
+dist/
+.env
+.env.local
+*.log
