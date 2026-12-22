@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { eventController } from "./event.controller";
 import { validateRequest } from "../../middleware/validate_request.middleware";
-import { createEventValidationSchema, updateEventValidationSchema } from "./event.validation";
+import { createEventValidationSchema, eventIdParamsValidationSchema, updateEventValidationSchema } from "./event.validation";
 import { auth } from "../../middleware/auth.middleware";
 const eventRouter = Router();
 
@@ -14,15 +14,16 @@ eventRouter.post(
 
 eventRouter.get("/", eventController.getAllEvents);
 
-eventRouter.get("/:id", eventController.getEventById);
+eventRouter.get("/:id", validateRequest({ params: eventIdParamsValidationSchema }), eventController.getEventById);
 
 eventRouter.patch(
   "/:id",
   auth("organizer"),
+  validateRequest({ params: eventIdParamsValidationSchema }),
   validateRequest({ body: updateEventValidationSchema }),
   eventController.updateEvent
 );
 
-eventRouter.delete("/:id", auth("organizer"), eventController.deleteEvent);
+eventRouter.delete("/:id", auth("organizer"), validateRequest({ params: eventIdParamsValidationSchema }), eventController.deleteEvent);
 
 export default eventRouter;

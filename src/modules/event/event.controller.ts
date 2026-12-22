@@ -1,9 +1,8 @@
-import type { Request, Response } from "express";
+import type { NextFunction, Request, Response } from "express";
 import { eventService } from "./event.service";
 import sendResponse from "../../utils/sendReponse";
 
-const createEvent = async (req: Request, res: Response) => {
-  console.log("User: ", req.user);
+const createEvent = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const result = await eventService.createEvent(req.body, req.user!.id);
   sendResponse(res, {
@@ -12,17 +11,12 @@ const createEvent = async (req: Request, res: Response) => {
     message: "Event created successfully",
     data: result,
   });
-  } catch (error: any) {
-    sendResponse(res, {
-      statusCode: error?.statusCode || 500,
-      success: false,
-      message: error?.message || "Internal server error",
-      error: error?.errors || error,
-    });
+  } catch (error) {
+    next(error);
   }
 };
 
-const getAllEvents = async (req: Request, res: Response) => {
+const getAllEvents = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const search = req.query.search as string | undefined;
   const result = await eventService.getAllEvents(search);
@@ -32,17 +26,12 @@ const getAllEvents = async (req: Request, res: Response) => {
     message: "Events retrieved successfully",
     data: result,
   });
-  } catch (error: any) {
-    sendResponse(res, {
-      statusCode: error?.statusCode || 500,
-      success: false,
-      message: error?.message || "Internal server error",
-      error: error?.errors || error,
-    });
+  } catch (error) {
+    next(error);
   }
 };
 
-const getEventById = async (req: Request, res: Response) => {
+const getEventById = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const eventId = Number(req.params.id);
   const result = await eventService.getEventById(eventId);
@@ -52,17 +41,12 @@ const getEventById = async (req: Request, res: Response) => {
     message: "Event retrieved successfully",
     data: result,
   });
-  } catch (error: any) {
-    sendResponse(res, {
-      statusCode: error?.statusCode || 500,
-      success: false,
-      message: error?.message || "Internal server error",
-      error: error?.errors || error,
-    });
+  } catch (error) {
+    next(error);
   }
 };
 
-const updateEvent = async (req: Request, res: Response) => {
+const updateEvent = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const eventId = Number(req.params.id);
   const result = await eventService.updateEvent(
@@ -77,17 +61,12 @@ const updateEvent = async (req: Request, res: Response) => {
     message: "Event updated successfully",
     data: result,
   });
-  } catch (error: any) {
-    sendResponse(res, {
-      statusCode: error?.statusCode || 500,
-      success: false,
-      message: error?.message || "Internal server error",
-      error: error?.errors || error,
-    });
+  } catch (error) {
+    next(error);
   }
 };
 
-const deleteEvent = async (req: Request, res: Response) => {
+const deleteEvent = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const eventId = Number(req.params.id);
   await eventService.deleteEvent(eventId, req.user!.id, req.user!.role);
@@ -97,13 +76,8 @@ const deleteEvent = async (req: Request, res: Response) => {
     message: "Event deleted successfully",
     data: null,
   });
-  } catch (error: any) {
-    sendResponse(res, {
-      statusCode: error?.statusCode || 500,
-      success: false,
-      message: error?.message || "Internal server error",
-      error: error?.errors || error,
-    });
+  } catch (error) {
+    next(error);
   }
 };
 

@@ -1,13 +1,13 @@
 import { z } from "zod";
 
 export const createEventValidationSchema = z.object({
-  title: z.string({ error: "Title is required" }).min(1, { message: "Title is required" }),
-  description: z.string({ error: "Description is required" }).min(1, { message: "Description is required" }),
-  category: z.string({ error: "Category is required" }).min(1, { message: "Category is required" }),
+  title: z.string({ error: "Title is required" }).trim().min(1, { message: "Title is required" }),
+  description: z.string({ error: "Description is required" }).trim().min(1, { message: "Description is required" }),
+  category: z.string({ error: "Category is required" }).trim().min(1, { message: "Category is required" }),
   date: z.string({ error: "Date is required" }).refine((val) => !isNaN(Date.parse(val)), {
     message: "Invalid date format",
   }),
-  location: z.string({ error: "Location is required" }).min(1, { message: "Location is required" }),
+  location: z.string({ error: "Location is required" }).trim().min(1, { message: "Location is required" }),
   total_seats: z
     .number({ error: "Total seats is required" })
     .int({ message: "Total seats must be an integer" })
@@ -35,3 +35,7 @@ export const updateEventValidationSchema = z
   .refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided for update",
   });
+
+export const eventIdParamsValidationSchema = z.object({
+  id: z.string().regex(/^\d+$/, { message: "Invalid event ID" }).transform(Number),
+});
