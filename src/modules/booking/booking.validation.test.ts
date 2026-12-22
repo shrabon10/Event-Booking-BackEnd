@@ -19,4 +19,5 @@ test("booking validation requires positive integer values", () => {
 test("booking params reject non-numeric IDs", () => {
   assert.equal(bookingIdParamsValidationSchema.parse({ id: "7" }).id, 7);
   assert.equal(bookingIdParamsValidationSchema.safeParse({ id: "cancel" }).success, false);
+  assert.equal(bookingIdParamsValidationSchema.safeParse({ id: "0" }).success, false);
 });

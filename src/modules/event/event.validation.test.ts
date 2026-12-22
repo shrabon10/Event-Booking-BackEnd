@@ -35,4 +35,5 @@ test("event update requires at least one field", () => {
 test("event params only accept positive numeric IDs", () => {
   assert.equal(eventIdParamsValidationSchema.parse({ id: "12" }).id, 12);
   assert.equal(eventIdParamsValidationSchema.safeParse({ id: "abc" }).success, false);
+  assert.equal(eventIdParamsValidationSchema.safeParse({ id: "0" }).success, false);
 });

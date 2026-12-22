@@ -37,5 +37,7 @@ export const updateEventValidationSchema = z
   });
 
 export const eventIdParamsValidationSchema = z.object({
-  id: z.string().regex(/^\d+$/, { message: "Invalid event ID" }).transform(Number),
+  id: z.string().regex(/^\d+$/, { message: "Invalid event ID" }).transform(Number).refine((id) => id > 0, {
+    message: "Invalid event ID",
+  }),
 });

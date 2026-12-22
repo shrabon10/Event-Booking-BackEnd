@@ -12,5 +12,7 @@ export const createBookingValidationSchema = z.object({
 });
 
 export const bookingIdParamsValidationSchema = z.object({
-  id: z.string().regex(/^\d+$/, { message: "Invalid booking ID" }).transform(Number),
+  id: z.string().regex(/^\d+$/, { message: "Invalid booking ID" }).transform(Number).refine((id) => id > 0, {
+    message: "Invalid booking ID",
+  }),
 });

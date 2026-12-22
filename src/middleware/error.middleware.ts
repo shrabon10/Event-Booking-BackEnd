@@ -22,11 +22,11 @@ const globalErrorHandler: ErrorRequestHandler = (err, req, res, next) => {
   } else if (err.code === "23514") {
     statusCode = 400;
     message = "Check constraint violation";
-  } else if (err.message) {
-    message = err.message;
-    if (err.statusCode) {
-      statusCode = err.statusCode;
-    }
+  } else if (err.statusCode && typeof err.statusCode === "number") {
+    statusCode = err.statusCode;
+    message = typeof err.message === "string" ? err.message : "Request failed";
+  } else {
+    console.error("Unhandled application error:", err);
   }
 
   const responsePayload: {
